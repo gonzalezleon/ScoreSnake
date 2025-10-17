@@ -1,0 +1,227 @@
+:root {
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    color: #00ff00;
+    font-family: "Courier New", Courier, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.game-shell {
+    width: min(90vw, 600px);
+    padding: 1.5rem;
+    border: 4px solid #00ff00;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(0, 255, 0, 0.35);
+    background: radial-gradient(circle at center, rgba(0, 255, 0, 0.15), transparent 65%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.title {
+    margin: 0;
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    text-shadow: 0 0 6px rgba(0, 255, 0, 0.7);
+}
+
+.game-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.board-layer {
+    position: relative;
+    width: 100%;
+}
+
+#game-board {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #001700;
+    border: 4px double #00ff00;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    gap: 2px;
+    padding: 4px;
+}
+
+.cell {
+    position: relative;
+    background-color: rgba(0, 255, 0, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(0.75rem, 2.8vw, 1.4rem);
+    color: #00ff00;
+    transition: background-color 0.15s;
+}
+
+.cell.snake {
+    background-color: rgba(0, 255, 0, 0.25);
+    text-shadow: 0 0 4px rgba(0, 255, 0, 0.8);
+}
+
+.cell.snake-head {
+    font-weight: bold;
+}
+
+.cell.food {
+    background-color: rgba(0, 255, 0, 0.15);
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.9);
+    animation: foodPulse 1.1s ease-in-out infinite alternate;
+}
+
+.hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 2px solid #00ff00;
+    background: transparent;
+    color: #00ff00;
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover,
+button:focus-visible {
+    background-color: #00ff00;
+    color: #001700;
+    outline: none;
+}
+
+#game-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(0, 0, 0, 0.92);
+    border: 3px dashed #00ff00;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#game-over[hidden] {
+    display: none;
+}
+
+#game-over p {
+    margin: 0;
+}
+
+#new-record {
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.8);
+}
+
+#paused {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.88);
+    border: 3px dotted #00ff00;
+    font-size: 1.2rem;
+}
+
+#paused[hidden] {
+    display: none;
+}
+
+#game-board.eat-flash {
+    animation: eatFlash 0.25s ease-in-out;
+}
+
+.board-layer.shake {
+    animation: boardShake 0.5s ease-in-out;
+}
+
+@media (max-width: 480px) {
+    .game-shell {
+        padding: 1rem;
+    }
+
+    .hud {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+@keyframes eatFlash {
+    0% {
+        box-shadow: 0 0 0 rgba(0, 255, 0, 0);
+    }
+    50% {
+        box-shadow: 0 0 22px rgba(0, 255, 0, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(0, 255, 0, 0);
+    }
+}
+
+@keyframes boardShake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-4px);
+    }
+    40% {
+        transform: translateX(4px);
+    }
+    60% {
+        transform: translateX(-3px);
+    }
+    80% {
+        transform: translateX(3px);
+    }
+}
+
+@keyframes foodPulse {
+    from {
+        background-color: rgba(0, 255, 0, 0.2);
+        text-shadow: 0 0 6px rgba(0, 255, 0, 0.7);
+    }
+    to {
+        background-color: rgba(0, 255, 0, 0.35);
+        text-shadow: 0 0 14px rgba(0, 255, 0, 0.95);
+    }
+}
