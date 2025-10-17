@@ -1,33 +1,50 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Score Snake</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <main class="game-shell">
-        <h1 class="title">Score Snake</h1>
-        <section class="game-wrapper">
-            <div class="board-layer">
-                <div id="game-board" role="application" aria-label="Area de juego de Score Snake"></div>
-                <div id="game-over" aria-live="assertive" hidden>
-                    <p>Game Over</p>
-                    <p>Puntaje final: <span id="final-score">0</span></p>
-                    <p>Record personal: <span id="final-best-score">0</span></p>
-                    <p id="new-record" hidden>Nuevo record!</p>
-                    <button id="play-again" type="button">Jugar otra vez</button>
-                </div>
-                <div id="paused" aria-live="polite" hidden>Pausa</div>
-            </div>
-            <div class="hud">
-                <span>Puntaje: <span id="score">0</span></span>
-                <span>Record: <span id="high-score">0</span></span>
-                <button id="restart" type="button" aria-label="Reiniciar">Reiniciar</button>
-            </div>
-        </section>
+      <h1 class="title">Score Snake</h1>
+      <section class="game-wrapper">
+        <div class="board-layer">
+          <div
+            id="game-board"
+            role="application"
+            aria-label="Area de juego de Score Snake"
+          ></div>
+          <div id="game-over" aria-live="assertive" hidden>
+            <p>Game Over</p>
+            <p>Puntaje final: <span id="final-score">0</span></p>
+            <p>Record personal: <span id="final-best-score">0</span></p>
+            <p id="new-record" hidden>Nuevo record!</p>
+            <button id="play-again" type="button">Jugar otra vez</button>
+          </div>
+          <div id="paused" aria-live="polite" hidden>Pausa</div>
+        </div>
+        <div class="hud">
+          <span>Puntaje: <span id="score">0</span></span>
+          <label for="game-mode-select">Modo:</label>
+          <select id="game-mode-select">
+            <option value="classic">Clásico</option>
+            <option value="zen">Zen</option>
+          </select>
+          <label for="theme-select">Tema:</label>
+          <select id="theme-select">
+            <option value="default">Default</option>
+            <option value="blue">Blue</option>
+            <option value="red">Red</option>
+          </select>
+          <span>Record: <span id="high-score">0</span></span>
+          <button id="restart" type="button" aria-label="Reiniciar">
+            Reiniciar
+          </button>
+        </div>
+      </section>
     </main>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
