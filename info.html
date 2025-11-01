@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Score Snake | Informacion</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-color-mode="dark" data-theme="classic-green">
+    <header class="site-header" aria-label="Barra principal">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Score Snake</a>
+        <nav class="site-nav" aria-label="Navegacion">
+          <a class="nav-link" href="info.html" aria-current="page">Informacion</a>
+          <a class="nav-link" href="dev.html">Desarrollador</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell" aria-label="Informacion del juego">
+      <section class="content-card">
+        <h1 class="page-title">Informacion General</h1>
+        <p class="page-intro">
+          Score Snake reimagina el clasico juego con sistemas de puntaje visibles, modos
+          variados y opciones esteticas modernas. Esta pagina resume los elementos clave.
+        </p>
+
+        <article class="info-group">
+          <h2>Modos de juego</h2>
+          <ul>
+            <li>
+              <strong>Clasico:</strong> serpiente mortal contra bordes y cuerpo, ritmo
+              creciente.
+            </li>
+            <li>
+              <strong>Zen:</strong> sin colisiones fatales, el tablero envuelve y nunca hay
+              game over definitivo.
+            </li>
+            <li>
+              <strong>Survival:</strong> combos temporizados, comidas negativas/divisoras/
+              multiplicadoras y paredes efimeras.
+            </li>
+          </ul>
+        </article>
+
+        <article class="info-group">
+          <h2>Controles</h2>
+          <ul>
+            <li>Flechas para moverse, barra espaciadora para pausar.</li>
+            <li>Tecla <strong>R</strong> reinicia; <strong>M</strong> silencia audio.</li>
+            <li>En movil, desliza en el tablero y usa los botones del HUD.</li>
+          </ul>
+        </article>
+
+        <article class="info-group">
+          <h2>Personalizacion</h2>
+          <ul>
+            <li>Cuatro temas principales, incluido el estilo Modern.</li>
+            <li>Modo claro/oscuro conmutables desde el HUD.</li>
+            <li>Audios, velocidades y eventos pensados para sonido activo o muteado.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("scoreSnakeTheme");
+          var storedColor = localStorage.getItem("scoreSnakeColorMode");
+          if (storedTheme) {
+            document.body.setAttribute("data-theme", storedTheme);
+          }
+          if (storedColor) {
+            document.body.setAttribute("data-color-mode", storedColor);
+          }
+        } catch (error) {
+          /* ignore storage errors */
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -7,8 +7,16 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="game-shell">
-      <h1 class="title">Score Snake</h1>
+    <header class="site-header" aria-label="Barra principal">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Score Snake</a>
+        <nav class="site-nav" aria-label="Navegacion">
+          <a class="nav-link" href="info.html">Informacion</a>
+          <a class="nav-link" href="dev.html">Desarrollador</a>
+        </nav>
+      </div>
+    </header>
+    <main class="game-shell" aria-label="Juego Score Snake">
       <section class="game-wrapper">
         <div class="board-layer">
           <div
@@ -19,30 +27,86 @@
           <div id="game-over" aria-live="assertive" hidden>
             <p>Game Over</p>
             <p>Puntaje final: <span id="final-score">0</span></p>
-            <p>Record personal: <span id="final-best-score">0</span></p>
+            <p>
+              Record (<span id="final-mode-name">Clasico</span>):
+              <span id="final-best-score">0</span>
+            </p>
             <p id="new-record" hidden>Nuevo record!</p>
-            <button id="play-again" type="button">Jugar otra vez</button>
+            <div class="game-over-actions">
+              <button id="play-again" type="button">Jugar otra vez</button>
+            </div>
           </div>
           <div id="paused" aria-live="polite" hidden>Pausa</div>
         </div>
-        <div class="hud">
-          <span>Puntaje: <span id="score">0</span></span>
-          <label for="game-mode-select">Modo:</label>
-          <select id="game-mode-select">
-            <option value="classic">Clásico</option>
-            <option value="zen">Zen</option>
-          </select>
-          <label for="theme-select">Tema:</label>
-          <select id="theme-select">
-            <option value="default">Default</option>
-            <option value="blue">Blue</option>
-            <option value="red">Red</option>
-          </select>
-          <span>Record: <span id="high-score">0</span></span>
-          <button id="restart" type="button" aria-label="Reiniciar">
-            Reiniciar
-          </button>
-        </div>
+        <aside class="hud" aria-label="Panel de control">
+          <div class="button-group">
+            <button
+              id="pause"
+              type="button"
+              class="icon-btn"
+              aria-label="Pausar o reanudar"
+            >
+              <span aria-hidden="true">&#x23F8;</span>
+            </button>
+            <button
+              id="restart"
+              type="button"
+              class="icon-btn"
+              aria-label="Reiniciar"
+            >
+              <span aria-hidden="true">&#x21BB;</span>
+            </button>
+            <button
+              id="mute"
+              type="button"
+              class="icon-btn"
+              aria-label="Silenciar o activar sonido"
+            >
+              <span aria-hidden="true" data-sound-icon>&#x1F50A;</span>
+            </button>
+          </div>
+          <div class="stat-block">
+            <span class="label">Puntaje</span>
+            <span class="value" id="score">0</span>
+          </div>
+          <div class="stat-block">
+            <span class="label">
+              Record (<span id="score-mode-name">Clasico</span>)
+            </span>
+            <span class="value" id="high-score">0</span>
+          </div>
+          <div class="stat-block survival-only" id="survival-stats" hidden>
+            <span class="label">Combo (Modo Survival)</span>
+            <span class="value">x<span id="combo-multiplier">1</span></span>
+            <span class="subvalue">
+              Racha: <span id="combo-count">0</span>
+            </span>
+          </div>
+          <div class="control-group">
+            <label for="game-mode-select">Modo de juego</label>
+            <select id="game-mode-select">
+              <option value="classic">Clasico</option>
+              <option value="zen">Zen</option>
+              <option value="survival">Survival</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="theme-select">Tema</label>
+            <select id="theme-select">
+              <option value="classic-green">Classic Green</option>
+              <option value="classic-blue">Classic Blue</option>
+              <option value="classic-red">Classic Red</option>
+              <option value="modern">Modern</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="color-mode-select">Fondo</label>
+            <select id="color-mode-select">
+              <option value="dark">Oscuro</option>
+              <option value="light">Claro</option>
+            </select>
+          </div>
+        </aside>
       </section>
     </main>
     <script src="script.js"></script>

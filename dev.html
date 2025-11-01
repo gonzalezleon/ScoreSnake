@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Score Snake | Desarrollador</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-color-mode="dark" data-theme="classic-green">
+    <header class="site-header" aria-label="Barra principal">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Score Snake</a>
+        <nav class="site-nav" aria-label="Navegacion">
+          <a class="nav-link" href="info.html">Informacion</a>
+          <a class="nav-link" href="dev.html" aria-current="page">Desarrollador</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell" aria-label="Acerca del desarrollador">
+      <section class="content-card">
+        <h1 class="page-title">Acerca del Proyecto</h1>
+        <p class="page-intro">
+          Score Snake fue creado para combinar nostalgia y dinamismo. Esta seccion resume la
+          vision tecnica y permite contactarme para colaborar o enviar feedback.
+        </p>
+
+        <article class="info-group">
+          <h2>Sobre mi</h2>
+          <p>
+            Hola, soy <strong>Leon Gonzalez</strong>, desarrollador web enfocado en experiencias
+            interactivas y accesibles. Disfruto crear interfaces retro con toques modernos y
+            experimentos con gameplay clasico.
+          </p>
+        </article>
+
+        <article class="info-group">
+          <h2>Stack y objetivos</h2>
+          <ul>
+            <li>HTML5 semantico, CSS responsivo y JavaScript modular.</li>
+            <li>Soporte para escritorio y dispositivos tactiles sin dependencias externas.</li>
+            <li>Persistencia local para configuraciones, temas y records por modo.</li>
+          </ul>
+        </article>
+
+        <article class="info-group">
+          <h2>Contacto</h2>
+          <ul>
+            <li>
+              Correo: <a href="mailto:leon.g2002@outlook.com">leon.g2002@outlook.com</a>
+            </li>
+            <li>
+              GitHub: <a href="https://github.com/gonzalezleon" target="_blank" rel="noreferrer">gonzalezleon</a>
+            </li>
+            <li>
+              Repositorio: <a href="https://github.com/gonzalezleon/score-snake" target="_blank" rel="noreferrer">Score Snake en GitHub</a>
+            </li>
+          </ul>
+        </article>
+      </section>
+    </main>
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("scoreSnakeTheme");
+          var storedColor = localStorage.getItem("scoreSnakeColorMode");
+          if (storedTheme) {
+            document.body.setAttribute("data-theme", storedTheme);
+          }
+          if (storedColor) {
+            document.body.setAttribute("data-color-mode", storedColor);
+          }
+        } catch (error) {
+          /* ignore storage errors */
+        }
+      })();
+    </script>
+  </body>
+</html>

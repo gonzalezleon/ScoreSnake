@@ -1,70 +1,64 @@
 # Score Snake
 
-A modern take on the classic Snake game, built with HTML, CSS, and JavaScript. In Score Snake, your snake's body displays the digits of your current score, adding a unique visual challenge!
+Score Snake es una version potenciada del clasico Snake hecha solo con HTML, CSS y JavaScript. Cada segmento del cuerpo muestra los digitos del puntaje y ahora podes elegir entre modos, temas y fondos mientras perseguis tu propio record.
 
-## ✨ Features
+## Caracteristicas principales
 
-- **Classic Snake Gameplay:** Navigate your snake, eat food, and grow longer.
-- **Score-as-Body:** Your snake's segments dynamically display the digits of your current score.
-- **Zen Mode:** A relaxed mode where the snake can pass through walls and its own body, focusing purely on growth and high scores without the pressure of game over.
-- **Multiple Themes:** Customize your game experience with different color schemes (Default Green, Blue, Red).
-- **Dynamic Speed:** The snake speeds up as you consume more food, increasing the challenge.
-- **Multiple Food Items:** Up to 3 food items can be on the board at once.
-- **Sound Effects:** Engaging audio feedback for eating, pausing, game over, and more.
-- **High Score Tracking:** Your best score is saved locally in your browser.
-- **Responsive Design:** Playable on various screen sizes, including mobile devices.
-- **Touch Controls:** Swipe on the game board to control the snake on touch-enabled devices.
+- **Inicio bajo demanda:** La partida arranca cuando moves la serpiente o presionas R; el juego permanece pausado al cargar la pagina.
+- **Tres modos de juego:** 
+  - *Clasico* mantiene las colisiones tradicionales.
+  - *Zen* elimina colisiones con bordes y cuerpo para un flujo relajado.
+  - *Survival* suma combo de velocidad, comidas negativas/bonus y paredes temporales.
+- **Temas y fondos:** Cuatro temas (Classic Green/Blue/Red y Modern) mas modo claro/oscuro intercambiables en vivo.
+- **HUD adaptable:** Panel con puntaje actual, record por modo, controles rapidos y estadisticas de combo en Survival.
+- **Soporte completo de audio:** Sonidos para direccion, pausa, combo, paredes, nuevas comidas y un tono especial si superas tu record.
+- **Control de sonido:** Boton dedicado y tecla **M** para silenciar o reactivar todos los efectos rapidamente.
+- **Compatibilidad tactil y desktop:** Swipe en moviles, flechas en teclado, Espacio pausa y R reinicia tambien tras un Game Over.
+- **Registros por modo:** Los records se guardan localmente por cada modo de juego.
 
-## 🎮 How to Play
+## Controles
 
-- **Movement:** Use the **Arrow Keys** (Up, Down, Left, Right) on your keyboard.
-- **Pause/Resume:** Press the **Spacebar** to pause or resume the game.
-- **Restart:** Click the "Reiniciar" (Restart) button in the HUD or "Jugar otra vez" (Play Again) on the Game Over screen.
-- **Mobile:** Swipe your finger across the game board in the desired direction to move the snake.
+| Accion                | Teclado/Mouse                         | Pantalla tactil                 |
+| --------------------- | ------------------------------------- | -------------------------------- |
+| Mover                 | Flechas (arriba, abajo, izquierda, derecha) | Desliza en la direccion deseada  |
+| Pausar/Reanudar       | Barra espaciadora                     | Boton de pausa (HUD)             |
+| Reiniciar             | Tecla **R**                           | Boton de reinicio (HUD)          |
+| Reinicio tras Game Over | Tecla **R** o boton "Jugar otra vez" | Boton "Jugar otra vez"           |
+| Sonido On/Off         | Tecla **M**                           | Boton de sonido/mute (HUD)       |
 
-### Game Modes
+## Modos de juego
 
-- **Clásico (Classic):** The traditional Snake experience. Hit a wall or your own body, and it's game over!
-- **Zen:** A more relaxed mode. The snake wraps around the board when hitting walls and can pass through its own body. There is no "Game Over" in Zen mode; the game simply resets if you run out of space for food.
+- **Clasico:** El choque con paredes o cuerpo termina la partida. Ritmo acelerado a medida que comes.
+- **Zen:** No hay choque. El tablero envuelve y, si el espacio se agota, la partida se reinicia automaticamente.
+- **Survival:** 
+  - Comer rapido aumenta el multiplicador de combo (hasta x4).
+  - Aparecen comidas negativas, divisoras (/2) y multiplicadoras (x2) con tiempos de vida limitados.
+  - Se generan paredes temporales de 3 a 5 celdas.
+  - Cambiar de modo reinicia la partida y evita mezclar puntajes.
 
-## 🎨 Themes
+## Personalizacion
 
-Select your preferred visual theme from the "Tema" (Theme) dropdown in the HUD.
+- **Temas:** Classic Green, Classic Blue, Classic Red y Modern (con estetica renovada y tipografia sans-serif).
+- **Fondos:** Alterna entre modo claro y oscuro, optimizado para mantener legibilidad en los selectores y HUD.
 
-## 🚀 Getting Started
+## Estructura del proyecto
 
-To run this project locally:
+- `index.html` - Layout del juego, encabezado informativo y HUD.
+- `style.css` - Temas, modo claro/oscuro, tablero responsivo y estilo del encabezado.
+- `script.js` - Logica del juego, modos, combo Survival, audio y almacenamiento local.
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/score-snake.git
-    ```
-    (Replace `your-username` with your actual GitHub username if you create a repo)
-2.  **Navigate to the project directory:**
-    ```bash
-    cd score-snake
-    ```
-3.  **Open `index.html`:** Simply open the `index.html` file in your web browser. No server is required!
+## Ejecutar el proyecto
 
-## 🛠️ Technologies Used
+1. Clona o descarga el repositorio.
+2. Abri `index.html` en tu navegador favorito. No se requiere servidor.
+3. Ajusta los enlaces de la seccion "Desarrollador" del encabezado con tus datos de contacto.
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
+## Personalizacion sugerida
 
-## 💡 Future Improvements (Ideas)
+- Reemplaza el nombre, email y enlaces del panel "Desarrollador" en `index.html` con tu informacion.
+- Modifica los sonidos o los tiempos de los eventos en `script.js` para ajustar la dificultad de Survival.
+- Anadi nuevos temas simplemente definiendo variables CSS (`--primary-color`, `--board-background`, etc.).
 
-- **Power-ups:** Introduce special food items that grant temporary abilities (e.g., speed boost, temporary invincibility, score multiplier).
-- **Obstacles:** Add static or moving obstacles to the board in Classic mode for increased difficulty.
-- **More Themes:** Expand the selection of visual themes.
-- **Score Multipliers:** Implement a system where eating multiple foods quickly grants bonus points.
-- **Level System:** Introduce levels with increasing complexity or different board layouts.
-- **Leaderboard:** Implement a global leaderboard (requires a backend).
+## Licencia
 
-## 🤝 Contributing
-
-Feel free to fork the repository, make improvements, and submit pull requests!
-
-## 📄 License
-
-This project is open source and available under the MIT License.
+Proyecto disponible bajo la licencia MIT. Se aceptan issues y mejoras.
